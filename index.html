@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simulador de prueba de escritorio: multiplicación de matrices</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Prueba de escritorio paso a paso</h1>
+      <p class="lead">
+        Aprende a ejecutar un programa a mano, línea por línea, con un ejemplo
+        real: la multiplicación de dos matrices.
+      </p>
+    </header>
+
+    <section>
+      <h2>Introducción</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>¿Qué es?</h3>
+          <p>
+            Una prueba de escritorio es ejecutar un programa en papel, haciendo
+            el papel del computador: lees una línea, haces lo que ella dice y
+            anotas cómo cambian las variables.
+          </p>
+        </div>
+        <div class="card">
+          <h3>¿Para qué sirve?</h3>
+          <p>
+            Para entender qué hace realmente un algoritmo, comprobar que da el
+            resultado esperado y encontrar errores (por ejemplo, un ciclo que se
+            detiene antes o una suma que no se reinicia) sin necesidad de correr
+            el código.
+          </p>
+        </div>
+        <div class="card">
+          <h3>¿Cómo se hace?</h3>
+          <ol>
+            <li>Numera las líneas del código.</li>
+            <li>Haz una tabla con las variables.</li>
+            <li>
+              Ejecuta una línea a la vez, en el orden en que Python la ejecuta.
+            </li>
+            <li>Anota el valor nuevo de cada variable que cambie.</li>
+            <li>Compara el resultado final con lo esperado.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>El ejemplo</h3>
+          <p>
+            Multiplicar <b>A</b> (2×3) por <b>B</b> (3×2). Cada elemento de
+            <b>C</b> se calcula multiplicando una fila de A por una columna de B
+            y sumando:
+            <code
+              >C[i][j] = A[i][0]·B[0][j] + A[i][1]·B[1][j] +
+              A[i][2]·B[2][j]</code
+            >. El resultado es de 2×2.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Simulador</h2>
+      <p class="lead">
+        Usa <b>Siguiente</b> para avanzar una línea, o haz clic en cualquier
+        línea del código para saltar a su próxima ejecución y leer qué hace.
+        También funcionan las flechas ← → del teclado.
+      </p>
+      <div class="bar">
+        <button class="p" id="next">Siguiente ▶</button
+        ><button id="prev">◀ Anterior</button
+        ><button id="play">Reproducir</button
+        ><button id="reset">Reiniciar</button>
+        <span class="prog" id="prog"></span>
+      </div>
+      <div class="sim">
+        <div>
+          <div class="codebox" id="code" role="list"></div>
+          <p class="leg">
+            Amarillo: línea que se ejecuta ahora. Número resaltado: la línea que
+            seleccionaste.
+          </p>
+        </div>
+        <div>
+          <div class="panel">
+            <h3 id="gt">Qué hace la línea</h3>
+            <p id="gen"></p>
+          </div>
+          <div class="panel now">
+            <h3 id="nt">Qué pasa en este paso</h3>
+            <p id="note"></p>
+          </div>
+          <div class="panel">
+            <h3>Tabla de variables</h3>
+            <table id="vars"></table>
+          </div>
+          <div class="panel">
+            <h3>Matrices</h3>
+            <div class="mats" id="mats"></div>
+            <p class="leg">
+              Rojo: los dos números que se multiplican. Azul claro: la fila de A
+              y la columna de B que se usan. Amarillo: elemento de C que se está
+              calculando.
+            </p>
+          </div>
+          <div class="panel">
+            <h3>Salida en pantalla</h3>
+            <div class="out" id="out"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="practica">
+      <h2>Para practicar</h2>
+      <p class="lead">
+        Reinicia el simulador y, antes de pulsar Siguiente, intenta predecir qué
+        valor tendrá <code>suma</code> en el siguiente paso. Después
+        compruébalo. Así se aprende a hacer la prueba de escritorio en papel.
+      </p>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>

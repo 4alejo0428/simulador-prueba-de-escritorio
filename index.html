@@ -8,7 +8,8 @@
   </head>
   <body>
     <header>
-      <h1>Prueba de escritorio paso a paso</h1>
+      <span class="tag">Simulador creado por Laura Isabel Córdoba Idrobo</span>
+      <h1>Prueba de escritorio <span>paso a paso</span></h1>
       <p class="lead">
         Aprende a ejecutar un programa a mano, línea por línea, con un ejemplo
         real: la multiplicación de dos matrices.
@@ -70,17 +71,17 @@
         También funcionan las flechas ← → del teclado.
       </p>
       <div class="bar">
-        <button class="p" id="next">Siguiente ▶</button
-        ><button id="prev">◀ Anterior</button
-        ><button id="play">Reproducir</button
-        ><button id="reset">Reiniciar</button>
+        <button class="btn btn-primary" id="next">Siguiente ▶</button
+        ><button class="btn btn-outline" id="prev">◀ Anterior</button
+        ><button class="btn btn-outline" id="play">Reproducir</button
+        ><button class="btn btn-outline" id="reset">Reiniciar</button>
         <span class="prog" id="prog"></span>
       </div>
       <div class="sim">
         <div>
           <div class="codebox" id="code" role="list"></div>
           <p class="leg">
-            Amarillo: línea que se ejecuta ahora. Número resaltado: la línea que
+            Violeta: línea que se ejecuta ahora. Número azul: la línea que
             seleccionaste.
           </p>
         </div>
@@ -101,9 +102,9 @@
             <h3>Matrices</h3>
             <div class="mats" id="mats"></div>
             <p class="leg">
-              Rojo: los dos números que se multiplican. Azul claro: la fila de A
-              y la columna de B que se usan. Amarillo: elemento de C que se está
-              calculando.
+              Violeta intenso: los dos números que se multiplican. Azul: la fila
+              de A y la columna de B que se usan. Verde: elemento de C que se
+              está calculando.
             </p>
           </div>
           <div class="panel">
@@ -113,13 +114,40 @@
         </div>
       </div>
     </section>
-    <section class="practica">
-      <h2>Para practicar</h2>
-      <p class="lead">
-        Reinicia el simulador y, antes de pulsar Siguiente, intenta predecir qué
-        valor tendrá <code>suma</code> en el siguiente paso. Después
-        compruébalo. Así se aprende a hacer la prueba de escritorio en papel.
-      </p>
+
+    <section class="ficha">
+      <div class="ficha-head">
+        <span class="tag">Ficha institucional</span>
+        <h2>Información Académica</h2>
+      </div>
+      <div class="ficha-card">
+        <div class="ficha-grid">
+          <div class="ficha-item">
+            <small>Integrantes</small>
+            <p>Laura Isabel Córdoba Idrobo</p>
+          </div>
+          <div class="ficha-item">
+            <small>Universidad</small>
+            <p>Universidad del Cauca</p>
+          </div>
+          <div class="ficha-item">
+            <small>Programa</small>
+            <p>Licenciatura en Matemáticas</p>
+          </div>
+          <div class="ficha-item">
+            <small>Asignatura</small>
+            <p>Programación</p>
+          </div>
+          <div class="ficha-item">
+            <small>Docente</small>
+            <p>Esther Sofía Mamian</p>
+          </div>
+          <div class="ficha-item">
+            <small>Año</small>
+            <p>2026</p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <script src="script.js"></script>

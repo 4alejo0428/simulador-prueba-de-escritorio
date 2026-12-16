@@ -1,255 +1,502 @@
+/* ==========================================================
+   Simulador de prueba de escritorio
+   Estilo tomado del Proyecto Perceptrón (tipografía, botones,
+   tarjetas y paleta índigo/violeta) con fondo negro.
+   ========================================================== */
+
+/* ---------- Variables ---------- */
 :root {
-  --bg: #eef2f7;
-  --ink: #16202e;
-  --mut: #51607a;
-  --card: #fff;
-  --line: #d5deea;
-  --acc: #0e7c86;
-  --code: #0f1b2d;
-  --cur: #ffd166;
-  --chg: #ffe9a8;
-  --hot: #ff6b57;
+  --bg: #000000;
+  --bg-card: #0b0b14;
+  --bg-card-hover: #12121f;
+  --bg-code: #05050a;
+  --border-subtle: rgba(129, 140, 248, 0.22);
+  --border-glow: rgba(139, 92, 246, 0.55);
+  --blue-electric: #38bdf8;
+  --indigo-primary: #6366f1;
+  --violet-accent: #a78bfa;
+  --violet-deep: #7c3aed;
+  --emerald-ok: #34d399;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --shadow-card: 0 18px 40px -15px rgba(0, 0, 0, 0.9);
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
 }
+
+/* ---------- Base ---------- */
 * {
   box-sizing: border-box;
 }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font:
-    17px/1.6 system-ui,
+  font-family:
+    system-ui,
     -apple-system,
     "Segoe UI",
     Roboto,
+    Helvetica,
+    Arial,
     sans-serif;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.65;
+  overflow-x: hidden;
 }
+
 header,
 section {
-  max-width: 1100px;
+  max-width: 1180px;
   margin: 0 auto;
-  padding: 0 18px;
+  padding: 0 1.5rem;
 }
+
 header {
-  padding-top: 30px;
+  padding-top: 3rem;
+  padding-bottom: 0.5rem;
 }
+
+section {
+  padding-top: 1rem;
+  padding-bottom: 1.5rem;
+}
+
+.practica {
+  padding-bottom: 4rem;
+}
+
+/* ---------- Títulos y texto ---------- */
 h1 {
-  font-size: 2rem;
-  line-height: 1.2;
-  margin: 0 0 6px;
+  font-size: clamp(2.2rem, 4.2vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  margin: 0 0 0.8rem;
 }
+
+h1 span {
+  background: linear-gradient(
+    135deg,
+    var(--blue-electric),
+    var(--violet-accent)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
 h2 {
-  font-size: 1.4rem;
-  margin: 34px 0 10px;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+  margin: 2.5rem 0 0.9rem;
+  background: linear-gradient(120deg, #ffffff 25%, #a5b4fc 70%, #c4b5fd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
 }
+
 h3 {
-  font-size: 1.05rem;
-  margin: 0 0 4px;
-  color: var(--acc);
+  font-size: 1.1rem;
+  margin: 0 0 0.4rem;
+  color: var(--violet-accent);
 }
+
 .lead {
-  color: var(--mut);
+  color: var(--text-secondary);
+  font-size: 1.05rem;
   max-width: 70ch;
-  margin: 0;
+  margin: 0 0 0.8rem;
 }
+
+code,
+.mono {
+  font-family: "Consolas", "Fira Code", ui-monospace, monospace;
+}
+
+code {
+  background: rgba(56, 189, 248, 0.12);
+  color: var(--blue-electric);
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-size: 0.88em;
+}
+
+/* ---------- Tarjetas ---------- */
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 14px;
+  gap: 1.25rem;
 }
+
 .card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 14px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+  transition: var(--transition);
 }
+
+.card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-glow);
+  transform: translateY(-4px);
+}
+
 .card p,
 .card ol {
   margin: 0.2em 0;
-  padding-left: 0;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
 }
+
 .card ol {
   padding-left: 1.2em;
 }
-code,
-.mono {
-  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+
+/* ---------- Botones (igual que el proyecto Perceptrón) ---------- */
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1rem 0;
+  align-items: center;
 }
-code {
-  background: #e3eaf3;
-  padding: 1px 5px;
-  border-radius: 4px;
-  font-size: 0.88em;
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.78rem 1.45rem;
+  border-radius: 10px;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: none;
+  transition: var(--transition);
 }
+
+.btn-primary {
+  background: linear-gradient(
+    135deg,
+    var(--indigo-primary),
+    var(--violet-deep)
+  );
+  color: #ffffff;
+  box-shadow: 0 10px 25px -8px rgba(99, 102, 241, 0.65);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -6px rgba(124, 58, 237, 0.8);
+}
+
+.btn-outline {
+  background: rgba(17, 25, 54, 0.8);
+  color: var(--text-primary);
+  border: 1px solid var(--border-glow);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background: rgba(99, 102, 241, 0.18);
+  transform: translateY(-2px);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn:focus-visible,
+.ln:focus-visible {
+  outline: 3px solid var(--blue-electric);
+  outline-offset: 2px;
+}
+
+.prog {
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+/* ---------- Simulador: distribución ---------- */
 .sim {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: 16px;
+  gap: 1.25rem;
   align-items: start;
 }
+
 @media (max-width: 860px) {
   .sim {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Código ---------- */
 .codebox {
-  background: var(--code);
-  border-radius: 8px;
-  padding: 8px 0;
+  background: var(--bg-code);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 0.6rem 0;
   overflow-x: auto;
+  box-shadow: var(--shadow-card);
 }
+
 .ln {
   display: flex;
   gap: 12px;
   padding: 2px 14px;
   cursor: pointer;
-  color: #d8e2f2;
+  color: var(--text-secondary);
   font:
-    14px/1.75 ui-monospace,
-    Consolas,
+    14px/1.75 "Consolas",
+    "Fira Code",
+    ui-monospace,
     monospace;
   white-space: pre;
   border-left: 4px solid transparent;
+  transition: var(--transition);
 }
-.ln:hover {
-  background: #1a2c47;
-}
+
 .ln i {
   font-style: normal;
-  color: #6d819f;
+  color: var(--text-muted);
   width: 1.6em;
   text-align: right;
   flex: none;
 }
+
+.ln:hover {
+  background: rgba(99, 102, 241, 0.14);
+}
+
 .ln.on {
-  background: #2a2a14;
-  border-left-color: var(--cur);
-  color: #fff;
+  background: rgba(167, 139, 250, 0.2);
+  border-left-color: var(--violet-accent);
+  color: #ffffff;
 }
+
 .ln.sel i {
-  color: var(--cur);
+  color: var(--blue-electric);
+  font-weight: 700;
 }
-.bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 12px 0;
-  align-items: center;
+
+.leg {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  margin: 0.6rem 0 0;
 }
-button {
-  font: inherit;
-  font-size: 0.95rem;
-  padding: 6px 14px;
-  border-radius: 6px;
-  border: 1px solid var(--acc);
-  background: var(--card);
-  color: var(--acc);
-  cursor: pointer;
-}
-button.p {
-  background: var(--acc);
-  color: #fff;
-}
-button:focus-visible,
-.ln:focus-visible {
-  outline: 3px solid var(--hot);
-  outline-offset: 2px;
-}
-.prog {
-  color: var(--mut);
-  font-size: 0.92rem;
-  margin-left: auto;
-}
+
+/* ---------- Paneles ---------- */
 .panel {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 12px 16px;
-  margin-bottom: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow-card);
 }
+
 .panel p {
   margin: 0.2em 0;
+  color: var(--text-secondary);
 }
-.now {
-  border-left: 4px solid var(--cur);
+
+.panel.now {
+  border-left: 4px solid var(--violet-accent);
 }
+
+/* ---------- Tabla de variables ---------- */
 table {
   border-collapse: collapse;
   width: 100%;
   font-size: 0.93rem;
 }
+
 td,
 th {
-  border-bottom: 1px solid var(--line);
-  padding: 3px 8px;
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 4px 8px;
   text-align: left;
 }
+
 th {
-  color: var(--mut);
+  color: var(--text-muted);
   font-weight: 600;
 }
+
 td.v {
-  font-family: ui-monospace, Consolas, monospace;
+  font-family: "Consolas", "Fira Code", ui-monospace, monospace;
+  color: var(--text-primary);
 }
+
 tr.chg td {
-  background: var(--chg);
+  background: rgba(99, 102, 241, 0.28);
+  color: #ffffff;
 }
+
+/* ---------- Matrices ---------- */
 .mats {
   display: flex;
   flex-wrap: wrap;
-  gap: 18px;
+  gap: 1.25rem;
   align-items: flex-start;
 }
+
 .mx b {
   display: block;
   font-size: 0.85rem;
-  color: var(--mut);
+  color: var(--text-muted);
   margin-bottom: 2px;
   font-weight: 600;
 }
+
 .g {
   display: inline-grid;
   gap: 3px;
   padding: 2px 8px;
-  border-left: 3px solid var(--ink);
-  border-right: 3px solid var(--ink);
+  border-left: 3px solid var(--violet-accent);
+  border-right: 3px solid var(--violet-accent);
 }
+
 .c {
   min-width: 40px;
   height: 34px;
   display: grid;
   place-items: center;
-  border-radius: 4px;
-  background: #f1f5fa;
-  font-family: ui-monospace, Consolas, monospace;
-}
-.c.band {
-  background: #d6ecee;
-}
-.c.hot {
-  background: var(--hot);
-  color: #fff;
-  font-weight: 700;
-}
-.c.cur {
-  background: var(--cur);
-  font-weight: 700;
-}
-.out {
-  background: var(--code);
-  color: #9cf3a8;
   border-radius: 6px;
+  background: #14142a;
+  color: var(--text-primary);
+  font-family: "Consolas", "Fira Code", ui-monospace, monospace;
+}
+
+.c.band {
+  background: rgba(56, 189, 248, 0.2);
+  color: var(--blue-electric);
+}
+
+.c.hot {
+  background: linear-gradient(
+    135deg,
+    var(--indigo-primary),
+    var(--violet-deep)
+  );
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 0 14px rgba(124, 58, 237, 0.7);
+}
+
+.c.cur {
+  background: var(--emerald-ok);
+  color: #04130d;
+  font-weight: 700;
+}
+
+/* ---------- Salida ---------- */
+.out {
+  background: #000000;
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  color: var(--emerald-ok);
+  border-radius: 10px;
   padding: 8px 12px;
-  font-family: ui-monospace, Consolas, monospace;
+  font-family: "Consolas", "Fira Code", ui-monospace, monospace;
   font-size: 0.92rem;
   min-height: 2.4em;
 }
-.leg {
-  color: var(--mut);
-  font-size: 0.88rem;
-  margin-top: 8px;
+
+/* ---------- Etiqueta (pill) ---------- */
+.tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  color: var(--violet-accent);
+  background: rgba(124, 58, 237, 0.16);
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  padding: 0.32rem 0.9rem;
+  border-radius: 999px;
+  margin-bottom: 0.85rem;
 }
 
-.practica {
-  padding-bottom: 50px;
+/* ---------- Ficha institucional ---------- */
+.ficha {
+  padding-top: 2rem;
+  padding-bottom: 4rem;
+}
+
+.ficha-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.ficha-head h2 {
+  margin: 0;
+}
+
+.ficha-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 24px;
+  padding: 2rem;
+  box-shadow: var(--shadow-card);
+}
+
+.ficha-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.ficha-item {
+  background: var(--bg-code);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  transition: var(--transition);
+}
+
+.ficha-item:hover {
+  border-color: var(--border-glow);
+  transform: translateY(-2px);
+}
+
+.ficha-item small {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--violet-accent);
+  margin-bottom: 0.2rem;
+}
+
+.ficha-item p {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+@media (max-width: 700px) {
+  .ficha-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ficha-card {
+    padding: 1.1rem;
+  }
 }
